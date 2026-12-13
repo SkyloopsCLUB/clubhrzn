@@ -1,1 +1,90 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Club Horizon | Experience Beyond Ordinary</title>
+<style>
+:root{--gold:#d7ad55;--gold2:#f0d58d;--bg:#090909;--panel:#141414;--muted:#aaa;--line:rgba(215,173,85,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f7f3e9;font-family:Arial,Helvetica,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;letter-spacing:3px;color:var(--gold);font-size:20px}.brand small{display:block;font-size:9px;letter-spacing:4px;color:#ddd;font-weight:400}.navlinks{display:flex;gap:20px;align-items:center;font-size:13px;color:#ddd}.navlinks a:hover{color:var(--gold)}.navbtn{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:7px 11px;border-radius:5px}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:#111;padding:12px 20px;border-radius:3px;font-weight:700;font-size:12px;letter-spacing:1px;cursor:pointer}.btn.outline{background:transparent;color:var(--gold)}.btn:hover{background:var(--gold2);color:#111}
+.hero{min-height:590px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.93),rgba(0,0,0,.55)),radial-gradient(ellipse at 78% 35%,#55401e 0,#211a10 28%,#090909 67%);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1160px;width:100%;margin:auto;padding:90px 22px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase}.hero h1{font-family:Georgia,serif;font-size:clamp(44px,7vw,82px);line-height:1.02;max-width:720px;margin:18px 0}.hero h1 span{color:var(--gold)}.hero p{max-width:560px;color:#c9c5bc;font-size:16px;margin:0 0 28px}.hero-note{margin-top:48px;color:#aaa;font-size:11px;letter-spacing:2px}
+section{padding:76px 22px}.wrap{max-width:1160px;margin:auto}.section-head{margin-bottom:32px}.section-head h2{font:clamp(30px,4vw,44px) Georgia,serif;margin:8px 0}.section-head p{color:var(--muted);max-width:650px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden}.visual{height:175px;background:linear-gradient(135deg,#493719,#17130c 55%,#090909);display:flex;align-items:center;justify-content:center;color:var(--gold);font:28px Georgia,serif;letter-spacing:2px}.cardbody{padding:20px}.card h3{margin:0 0 8px;font:23px Georgia,serif;color:var(--gold2)}.card p{margin:0;color:#aaa;font-size:14px}.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.feature-panel{padding:28px;background:linear-gradient(145deg,#1b1710,#101010);border:1px solid var(--line);border-radius:5px}.feature-panel h3{font:28px Georgia,serif;color:var(--gold);margin:0 0 12px}.feature-panel p{color:#bbb}.tag{display:inline-block;border:1px solid var(--line);padding:5px 9px;color:var(--gold2);font-size:10px;letter-spacing:1px;margin:4px 4px 0 0}
+.dark{background:#101010;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+form{display:grid;gap:13px}label{font-size:12px;color:#d7c79f}input,select,textarea{width:100%;background:#090909;border:1px solid #4c4028;color:#fff;padding:12px;border-radius:3px}textarea{min-height:95px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.notice{font-size:11px;color:#c5a75e;border-left:2px solid var(--gold);padding-left:10px;margin:15px 0}
+.stream{background:#050505;border:1px solid var(--line);min-height:250px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;position:relative}.play{width:64px;height:64px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:24px;margin:0 auto 14px}.livepill{color:#ff7777;font-size:10px;letter-spacing:2px}.stream p{color:#aaa;font-size:13px}.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}.metric{background:#0a0a0a;border:1px solid var(--line);padding:17px}.metric strong{display:block;font-size:24px;color:var(--gold)}.metric span{font-size:11px;color:#aaa}
+footer{padding:35px 22px;border-top:1px solid var(--line);color:#888;font-size:12px}.foot{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.gold{color:var(--gold)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#211b10;border:1px solid var(--gold);padding:12px 18px;color:#f4dfad;border-radius:4px;display:none;z-index:20;max-width:90%;font-size:13px}
+@media(max-width:760px){.navlinks{display:none;position:absolute;top:62px;left:0;right:0;background:#090909;padding:18px 22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.navbtn{display:block}.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.dash{grid-template-columns:1fr 1fr}.hero{min-height:540px}.hero-inner{padding-top:70px;padding-bottom:70px}.formgrid{grid-template-columns:1fr}section{padding:58px 18px}}
+</style>
+</head>
+<body>
+<header><nav class="nav">
+<a class="brand" href="#home">CLUB HORIZON<small>EXPERIENCE BEYOND ORDINARY</small></a>
+<button class="navbtn" onclick="document.querySelector('.navlinks').classList.toggle('open')">MENU ☰</button>
+<div class="navlinks">
+<a href="#experience">Experience</a><a href="#dining">Dining</a><a href="#events">Events</a><a href="#stream">Live Stream</a><a href="#reservations">Reservations</a><a href="#management">Management Preview</a>
+</div></nav></header>
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+<div class="eyebrow">Welcome to Club Horizon</div>
+<h1>Where every moment becomes <span>an experience.</span></h1>
+<p>Discover exceptional dining, vibrant entertainment and memorable occasions in one destination. Your next great night begins here.</p>
+<a class="btn" href="#reservations">MAKE AN ENQUIRY</a>
+<a class="btn outline" href="#experience" style="margin-left:8px">EXPLORE THE CLUB</a>
+<div class="hero-note">DINING&nbsp;&nbsp; • &nbsp;&nbsp;EVENTS&nbsp;&nbsp; • &nbsp;&nbsp;ENTERTAINMENT</div>
+</div></section>
+<section id="experience"><div class="wrap">
+<div class="section-head"><div class="eyebrow">The Club Experience</div><h2>More than a destination.</h2><p>A considered blend of hospitality, atmosphere and entertainment, designed around the moments that bring people together.</p></div>
+<div class="grid">
+<article class="card"><div class="visual">DINING</div><div class="cardbody"><h3>Exceptional Dining</h3><p>Explore a welcoming dining experience, curated menu selections and effortless table enquiries.</p></div></article>
+<article class="card"><div class="visual">EVENTS</div><div class="cardbody"><h3>Events & Entertainment</h3><p>From special celebrations to live entertainment, discover what's happening at the club.</p></div></article>
+<article class="card"><div class="visual">HORIZON</div><div class="cardbody"><h3>Private Occasions</h3><p>Make room for meaningful moments with an experience tailored to your gathering.</p></div></article>
+</div></div></section>
+<section class="dark" id="dining"><div class="wrap split">
+<div><div class="eyebrow">A Taste of Horizon</div><div class="section-head"><h2>Good food. Great company.</h2><p>Browse a sample of the dining experience. The final menu, prices and availability can be configured with the Club Horizon team.</p></div><span class="tag">CHEF'S SELECTION</span><span class="tag">FAMILY DINING</span><span class="tag">SPECIAL OCCASIONS</span></div>
+<div class="feature-panel"><h3>Sample Menu Preview</h3><p><strong class="gold">Signature starters</strong><br>Seasonal bites and sharing plates</p><p><strong class="gold">Main course favourites</strong><br>Chef-inspired dishes and classic choices</p><p><strong class="gold">Desserts & refreshments</strong><br>A sweet finish and a selection of drinks</p><div class="notice">Illustrative menu only. Final menu items and prices are subject to client approval.</div><a class="btn outline" href="#reservations">ENQUIRE ABOUT DINING</a></div>
+</div></section>
+<section id="events"><div class="wrap"><div class="section-head"><div class="eyebrow">What's On</div><h2>Make a date with the extraordinary.</h2><p>Event listings can be updated by authorised Club Horizon staff through the proposed management platform.</p></div>
+<div class="grid">
+<article class="card"><div class="visual">LIVE MUSIC</div><div class="cardbody"><h3>Live Music Nights</h3><p>Enjoy an atmosphere shaped by music, great company and unforgettable evenings.</p><span class="tag">EVENT CONCEPT</span></div></article>
+<article class="card"><div class="visual">CELEBRATE</div><div class="cardbody"><h3>Special Celebrations</h3><p>Plan birthdays, private gatherings and milestone occasions with the club.</p><span class="tag">ENQUIRY AVAILABLE</span></div></article>
+<article class="card"><div class="visual">WEEKEND</div><div class="cardbody"><h3>Weekend Experiences</h3><p>Discover upcoming experiences and keep an eye on the club's event calendar.</p><span class="tag">UPCOMING EVENTS</span></div></article>
+</div></div></section>
+<section class="dark" id="stream"><div class="wrap split">
+<div><div class="eyebrow">From the Club, Live</div><div class="section-head"><h2>Be part of the moment.</h2><p>A proposed live event streaming area for selected performances, special occasions and club announcements.</p></div><p style="color:#aaa;font-size:14px">The finished platform can connect to an approved streaming provider, with access controls and event-specific links.</p><span class="tag">STREAMING INTEGRATION: PLANNED</span><span class="tag">CLIENT PREVIEW</span></div>
+<div class="stream"><div><div class="play">▶</div><div class="livepill">● STREAM PREVIEW</div><h3 style="font:25px Georgia,serif;color:var(--gold2);margin:8px 0">Live at Club Horizon</h3><p>Streaming preview placeholder<br>Live video will appear here after provider integration.</p><button class="btn outline" onclick="notify('This is a presentation preview. Live streaming will be enabled after provider integration.')">VIEW STREAM DETAILS</button></div></div>
+</div></section>
+<section id="reservations"><div class="wrap split">
+<div><div class="eyebrow">Plan Your Visit</div><div class="section-head"><h2>Your table is just a conversation away.</h2><p>Send a reservation enquiry and the Club Horizon team can follow up to confirm availability and arrangements.</p></div><div class="notice">Demonstration form only. It does not create a live booking or send customer data to a server.</div></div>
+<div class="feature-panel"><form id="bookingForm">
+<div class="formgrid"><div><label for="name">Your name</label><input id="name" required placeholder="Full name"></div><div><label for="phone">Phone number</label><input id="phone" required placeholder="Phone / WhatsApp"></div></div>
+<div class="formgrid"><div><label for="date">Preferred date</label><input id="date" type="date" required></div><div><label for="guests">Number of guests</label><select id="guests"><option>1–2 guests</option><option>3–4 guests</option><option>5–8 guests</option><option>9+ guests</option></select></div></div>
+<div><label for="occasion">Enquiry type</label><select id="occasion"><option>Dining reservation</option><option>Private event</option><option>Celebration</option><option>General enquiry</option></select></div>
+<div><label for="message">Additional details</label><textarea id="message" placeholder="Tell us about your plans (optional)"></textarea></div>
+<button class="btn" type="submit">SUBMIT DEMO ENQUIRY</button></form></div>
+</div></section>
+<section class="dark" id="management"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Behind the Experience</div><h2>A smarter way to manage the club.</h2><p>A preview of the proposed staff and management workspace, bringing key operations into one coordinated platform.</p></div>
+<div class="dash"><div class="metric"><strong>06</strong><span>Sample tables</span></div><div class="metric"><strong>12</strong><span>Sample enquiries</span></div><div class="metric"><strong>04</strong><span>Upcoming events</span></div><div class="metric"><strong>03</strong><span>Staff roles preview</span></div></div>
+<div class="grid" style="margin-top:20px">
+<div class="feature-panel"><h3>Reservations</h3><p>Review incoming enquiries, availability and booking status.</p></div>
+<div class="feature-panel"><h3>Events & Content</h3><p>Manage event listings, announcements and streaming schedules.</p></div>
+<div class="feature-panel"><h3>Operations & Reports</h3><p>View operational summaries, staff access and business activity.</p></div>
+</div>
+<div class="notice">All dashboard figures are illustrative sample data. Secure staff sign-in, role permissions and live database connections are part of the proposed development scope.</div>
+</div></section>
+<section><div class="wrap" style="text-align:center"><div class="eyebrow">The Next Chapter</div><h2 style="font:clamp(30px,4vw,44px) Georgia,serif">Let's create the Club Horizon digital experience.</h2><p style="color:#aaa;max-width:650px;margin:0 auto 24px">A connected website and management platform designed to make discovery, reservations, events and operations easier.</p><a class="btn" href="#reservations">START A CONVERSATION</a></div></section>
+</main>
+<footer><div class="foot"><div><strong class="gold">CLUB HORIZON</strong><br>Experience beyond ordinary.</div><div>Website concept by <strong class="gold">Skyloops Digital Solutions</strong><br><span>Client presentation prototype • Sample data only</span></div><div>© <span id="year"></span> Club Horizon</div></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+function notify(message){const t=document.getElementById('toast');t.textContent=message;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',4200)}
+document.getElementById('bookingForm').addEventListener('submit',function(e){e.preventDefault();notify('Demo enquiry received on this device only. No live booking has been created.');this.reset()});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
